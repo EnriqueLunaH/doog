@@ -10,11 +10,25 @@ En PowerShell, abre la carpeta del proyecto y ejecuta el programa con Python 3.1
 python app.py
 ```
 
-Abre [Doog](http://127.0.0.1:8000). Escribe una consulta como **minería de datos**. El selector **Facultad** limita las coincidencias. La casilla **Todos los términos** exige que aparezcan todas las palabras relevantes de la consulta. La búsqueda inicial acepta documentos con cualquiera de ellas. El botón **Comparar rankings** muestra las primeras diez posiciones de BM25, PageRank y el método mixto.
+Abre la URL que muestra Doog en la terminal. Escribe una consulta como **minería de datos**. El selector **Facultad** limita las coincidencias. La casilla **Todos los términos** exige que aparezcan todas las palabras relevantes de la consulta. La búsqueda inicial acepta documentos con cualquiera de ellas. El botón **Comparar rankings** muestra las primeras diez posiciones de BM25, PageRank y el método mixto.
 
-En [Grafo](http://127.0.0.1:8000/grafo), la vista visual agrupa los 500 nodos por facultad. El tamaño de cada nodo representa el PageRank. Abre una facultad para ver las flechas entre sus artículos y elige un nodo para consultar sus enlaces, PageRank y HITS. La **Lista de artículos** mantiene el acordeón ordenado por PageRank. **Ver grafo en JSON** exporta los nodos y enlaces de todo el corpus.
+En **Grafo**, la vista visual agrupa los 500 nodos por facultad. El tamaño de cada nodo representa el PageRank. Abre una facultad para ver las flechas entre sus artículos y elige un nodo para consultar sus enlaces, PageRank y HITS. La **Lista de artículos** mantiene el acordeón ordenado por PageRank. **Ver grafo en JSON** exporta los nodos y enlaces de todo el corpus.
 
-El servidor escucha en `127.0.0.1`. Para usar otro puerto, ejecuta `python app.py --puerto 8080`. Para detenerlo, presiona `Ctrl+C`.
+Usa `python app.py --solo-local` para abrir Doog solo en tu equipo, en `http://127.0.0.1:8000`. Para cambiar de puerto, agrega `--puerto 8080`. Para detener el servidor, presiona `Ctrl+C`.
+
+### Compartir Doog en la red local
+
+Conecta ambos equipos a la misma red. En Windows, `python app.py` detecta una conexión Wi-Fi o Ethernet activa con puerta de enlace y muestra la URL que puedes compartir con el docente. El servidor acepta conexiones de esa subred mientras está en ejecución.
+
+Si la detección no encuentra una interfaz compatible, Doog abre en `127.0.0.1`. Para elegir una interfaz manualmente en Windows, ejecuta `ipconfig` y toma la **Dirección IPv4** y la **Máscara de subred** del adaptador conectado. Usa esos valores separados por `/` al arrancar Doog.
+
+```powershell
+python app.py --red-local 192.168.1.20/255.255.255.0
+```
+
+El ejemplo muestra `http://192.168.1.20:8000`. También puedes usar un prefijo como `/24`. La opción manual funciona con una IPv4 y máscara conocidas en otros sistemas operativos.
+
+Si Windows solicita permiso de firewall para Python en una red privada de confianza, permítelo para esa red.
 
 ### Consulta y validación desde la terminal
 

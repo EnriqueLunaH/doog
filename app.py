@@ -5,9 +5,11 @@ from collections import Counter
 from functools import partial
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from ipaddress import IPv4Address, IPv4Interface
 import json
 import mimetypes
 from pathlib import Path
+import subprocess
 import sys
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
@@ -301,6 +303,70 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+class DoogServer(ThreadingHTTPServer):
+    def __init__(self, address, handler, network):
+        self.network = network
+        super().__init__(address, handler)
+
+    def verify_request(self, request, client_address):
+        return self.network is None or IPv4Address(client_address[0]) in self.network
+
+
+def lan_interface(value):
+    if "/" not in value:
+        raise argparse.ArgumentTypeError("indica la IPv4 y la máscara o el prefijo (por ejemplo, 192.168.1.20/24)")
+    try:
+        interface = IPv4Interface(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("se requiere una IPv4 con máscara o prefijo válidos") from error
+    ip = interface.ip
+    if ip.is_unspecified or ip.is_loopback or ip.is_multicast or interface.network.prefixlen == 0:
+        raise argparse.ArgumentTypeError("usa la IPv4 y la máscara del adaptador conectado a la red local")
+    return interface
+
+
+def detect_lan_interface():
+    if sys.platform != "win32":
+        return None
+
+    # Consultar las interfaces de Windows sin depender del idioma de ipconfig.
+    command = """
+    foreach ($adapter in [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()) {
+        if ($adapter.OperationalStatus -ne 'Up' -or
+            $adapter.NetworkInterfaceType -notin ('Wireless80211', 'Ethernet', 'GigabitEthernet', 'FastEthernetT', 'FastEthernetFx')) {
+            continue
+        }
+        $config = $adapter.GetIPProperties()
+        $gateways = $config.GatewayAddresses | Where-Object { $_.Address.AddressFamily -eq 'InterNetwork' }
+        foreach ($gateway in $gateways) {
+            foreach ($ip in $config.UnicastAddresses) {
+                if ($ip.Address.AddressFamily -eq 'InterNetwork') {
+                    [Console]::WriteLine('{0}/{1} {2}', $ip.Address, $ip.IPv4Mask, $gateway.Address)
+                }
+            }
+        }
+    }
+    """
+    try:
+        result = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+            capture_output=True, text=True, encoding="ascii", errors="replace", timeout=5, check=True,
+            creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+    for line in result.stdout.splitlines():
+        try:
+            address, gateway = line.split()
+            interface = lan_interface(address)
+            if IPv4Address(gateway) in interface.network:
+                return interface
+        except (argparse.ArgumentTypeError, ValueError):
+            continue
+    return None
+
+
 def verify(engine):
     corpus = engine.corpus
     errors = []
@@ -335,6 +401,9 @@ def main():
     operation = parser.add_mutually_exclusive_group()
     operation.add_argument("--verificar", action="store_true", help="valida el corpus y sus enlaces")
     operation.add_argument("--consulta", help="ejecuta una búsqueda desde la terminal")
+    operation.add_argument("--red-local", type=lan_interface, metavar="IPV4/MÁSCARA",
+                           help="elige manualmente la interfaz y la subred")
+    operation.add_argument("--solo-local", action="store_true", help="escucha solo en este equipo")
     parser.add_argument("--orden", choices=RANKINGS, default="mixed")
     args = parser.parse_args()
     if not 1 <= args.puerto <= 65535:
@@ -348,12 +417,20 @@ def main():
             print(f"{number:2}. {getattr(hit, args.orden):.6f}  {hit.document.title}")
         print(f"{len(matches)} coincidencias.")
         return 0
+    interface = None if args.solo_local else args.red_local or detect_lan_interface()
+    host = str(interface.ip) if interface else "127.0.0.1"
+    network = interface.network if interface else None
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.puerto), partial(Handler, engine=engine))
+        server = DoogServer((host, args.puerto), partial(Handler, engine=engine), network)
     except OSError as error:
-        parser.exit(1, f"No se pudo abrir el puerto {args.puerto}: {error}\n")
+        parser.exit(1, f"No se pudo iniciar Doog en {host}:{args.puerto}: {error}\n")
     with server:
-        print(f"Doog: http://127.0.0.1:{args.puerto}", flush=True)
+        url = f"http://{host}:{args.puerto}"
+        print(f"Doog: {url}", flush=True)
+        if network:
+            print(f"Comparte {url} con el docente. Se permiten conexiones desde {network}.", flush=True)
+        elif not args.solo_local:
+            print("No se detectó una red local. Puedes elegirla con --red-local IPV4/MÁSCARA.", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
