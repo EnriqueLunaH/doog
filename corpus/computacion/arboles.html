@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árboles de decisión y evaluación de clasificadores</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Árboles de decisión y evaluación de clasificadores</h1>
+<article>
+<p>Un árbol de decisión clasifica una observación mediante una sucesión de preguntas sobre variables. En una colección hipotética de solicitudes de soporte técnico, la primera pregunta podría separar incidencias de conectividad de otros reportes. Una segunda pregunta usaría el tipo de sala. Una hoja reúne casos que llegaron por la misma ruta y emite una clase o una distribución de clases. La representación permite seguir una predicción individual y mostrar a un equipo qué información se usó. Examinar esa ruta ayuda a detectar dependencias de columnas cuya disponibilidad cambia entre el laboratorio y el uso real.</p>
+<p>Al crecer el árbol, cada nodo propone divisiones que aumenten la homogeneidad de los grupos resultantes. La impureza de Gini disminuye cuando una clase domina un subconjunto. La ganancia basada en entropía cuantifica cuánto se reduce la incertidumbre promedio tras la división. En ambos casos se ponderan los hijos por su número de observaciones. Un corte que separa dos ejemplos muy puros del resto puede ser menos útil que uno que mejora moderadamente muchos casos. La conveniencia se mide con los criterios de entrenamiento y luego se comprueba con datos reservados.</p>
+<h2>Profundidad, observación y costo</h2>
+<p>Un árbol muy profundo puede memorizar particularidades. Imagina una hoja que identifica una falla porque el reporte se generó un martes a determinada hora y en una máquina específica. La regla podría provenir de un único incidente intermitente. Limitar la profundidad, exigir observaciones mínimas en las hojas o podar ramas reduce la capacidad de memorizar. Esos ajustes se eligen mediante validación. Conserva un conjunto de prueba que se utiliza al final, de forma que sus observaciones no terminen influyendo en cada decisión experimental del equipo que desarrolla el ejercicio.</p>
+<p>El significado de una equivocación depende de la aplicación. Asignar un reporte rutinario al equipo equivocado puede retrasar una visita. Dejar pasar una interrupción general puede afectar muchas aulas. Para estudiar una clase de interés, la precisión responde qué proporción de los casos señalados era realmente de esa clase. La sensibilidad responde qué proporción de los casos reales fue detectada. Si solo hay diez interrupciones en mil reportes, una exactitud global alta puede coexistir con sensibilidad muy baja. Presenta los conteos de cada categoría para que la escala del problema quede visible.</p>
+<p>Un reporte puede traer una columna con el nombre del equipo que cerró la incidencia. Esa característica predice muy bien a qué equipo se asignó el caso, pero aparece después de procesarlo. Usarla para practicar una asignación anticipada es un ejemplo de fuga de información. Otro error vendría de repartir registros del mismo incidente entre entrenamiento y evaluación, pues comparten condiciones. En un proyecto de aula conviene dibujar la secuencia del proceso, indicar cuándo aparece cada variable y separar los ejemplos según el incidente antes de ajustar el modelo.</p>
+<h2>Ejercicio de interpretación</h2>
+<p>Genera veinte reportes ficticios con las variables sede, recurso afectado, cantidad de equipos con falla y estado de la red. Construye manualmente una división mirando solo un subconjunto. Calcula la proporción de clases de ambas ramas y explica cuál parece más informativa. Continúa con una segunda división y escribe las reglas resultantes en una forma comprensible para quien leería los reportes. Después modifica dos observaciones dudosas y repite la evaluación. Si cambia el corte inicial, tienes un ejemplo de cómo un conjunto pequeño puede producir reglas sensibles a variaciones de registro.</p>
+<p>Una comparación final puede incluir una regla simple que envíe todos los reportes de conectividad al mismo grupo. Cuenta aciertos y errores por clase para esa referencia y para el árbol. Revisa si determinados tipos de reporte se benefician más que otros, y si los falsos positivos tienen algo en común. Una entrega convincente presenta el árbol, el criterio que determinó su tamaño y tres errores clasificados con sus explicaciones. También identifica qué nuevo dato ayudaría a decidir si el patrón observado volvería a aparecer en otro periodo académico.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="reglas.html">Reglas de asociación y análisis de canastas</a></li>
+<li><a href="mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="limpieza.html">Limpieza de datos y calidad de un conjunto tabular</a></li>
+<li><a href="../economia/econometria.html">Econometría y evaluación con diferencias en diferencias</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

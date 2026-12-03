@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limpieza de datos y calidad de un conjunto tabular</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Limpieza de datos y calidad de un conjunto tabular</h1>
+<article>
+<p>La limpieza de datos empieza al entender cómo se creó un registro. Supón que tres facultades comparten una hoja de inscripciones a talleres. Una anota el programa en abreviaturas, otra escribe el nombre completo y una tercera permite varias opciones en un campo libre. Un valor vacío puede indicar que la persona omitió la respuesta o que el formulario nunca formuló la pregunta. Antes de reemplazar celdas conviene leer el formulario, hablar con quien captura y documentar el propósito del archivo. Esa información cambia el significado de una corrección que visualmente parece sencilla.</p>
+<p>Un diccionario de datos describe el significado, tipo, unidad y valores permitidos de cada columna. Para fechas, resulta importante acordar si el orden es día, mes y año. Para medidas numéricas, registra la unidad antes de unir fuentes. Si un archivo usa minutos y otro horas, la detección de valores fuera de rango podría acusar como error una diferencia de unidades. Añadir una clave de procedencia permite rastrear qué regla se aplicó a cada registro. Guarda también los datos originales para poder revisar una transformación si aparece una nueva definición.</p>
+<h2>Duplicados y ausencias</h2>
+<p>Hay duplicados exactos y duplicados conceptuales. Dos filas idénticas pueden venir de importar dos veces el archivo. Dos filas ligeramente diferentes pueden representar la misma inscripción corregida por la persona responsable. Para decidir, busca una clave que refleje la entidad real. Una combinación de identificador de inscripción y taller puede servir si es estable durante todo el proceso. Un nombre completo rara vez es una clave suficiente. Conserva las filas conflictivas en un registro de revisión y explica qué atributo tuvo prioridad cuando la corrección pudo verificarse con una fuente más fiable.</p>
+<p>Las ausencias tienen patrones. Una encuesta puede omitir más respuestas en quienes tuvieron una experiencia desfavorable, o el registro de una sala puede quedar vacío porque se desconectó su equipo durante un horario particular. Pregunta si los faltantes aparecen asociados a turno, fuente, fecha o categoría. Antes de rellenarlos con la mediana, calcula qué cambia en la variabilidad y cuántas decisiones dependerán de esos valores. En análisis predictivos, determina la regla de imputación a partir del entrenamiento y luego aplícala al material de evaluación. Así no se incorporan estadísticas del conjunto reservado.</p>
+<h2>Controles que se puedan repetir</h2>
+<p>Los valores extremos merecen revisión. Una duración de seiscientos minutos podría ser un cero de más o un taller intensivo genuino. Compara los horarios de apertura, otros campos del registro y anotaciones de la misma fuente. Marca la sospecha y asigna una decisión que pueda revisarse. Si se descarta, documenta cuántos registros se excluyeron y el criterio. Esa práctica facilita informar la diferencia entre un análisis que conserva casos excepcionales y uno que examina el funcionamiento habitual. Ambas versiones pueden resultar útiles para preguntas que se formularon en momentos distintos.</p>
+<p>Los controles automáticos ayudan a evitar que el problema vuelva a aparecer. Para las inscripciones se puede verificar que cada taller exista en un catálogo, que la fecha tenga una interpretación única y que los identificadores esperados sean únicos. Es conveniente guardar un resumen de los conteos antes y después de cada etapa, con ejemplos de errores frecuentes. Una regla de validación puede marcar casos para revisión sin alterar el archivo. Considera quién resolverá esa cola y qué evidencia necesita para decidir. Un control útil incorpora la posibilidad de que cambie la operación real.</p>
+<p>En una práctica, construye dos tablas pequeñas de talleres con identificadores coincidentes y usa formatos de fecha distintos. Incluye un apellido con tilde, una sala mal escrita y una inscripción corregida. Diseña una unión que documente cuántas filas se recuperan y por qué algunos registros quedan separados. Genera después una tabla de diferencias donde cada fila explique el valor anterior, el nuevo y el motivo. Una persona que lea solo la tabla de diferencias debería poder identificar qué cambios son deterministas y cuáles necesitan una decisión de quien conoce el proceso.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="bases.html">Bases de datos relacionales e índices SQL</a></li>
+<li><a href="mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="../ingenieria/calidad.html">Control estadístico de la calidad</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

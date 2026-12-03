@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Econometría y evaluación con diferencias en diferencias</title>
+<meta name="faculty" content="Facultad de Economía">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Economía</p>
+<h1>Econometría y evaluación con diferencias en diferencias</h1>
+<article>
+<p>La econometría utiliza herramientas estadísticas para estudiar relaciones económicas a partir de datos. Una situación frecuente es evaluar si un cambio de política alteró un resultado. Imagina dos bibliotecas ficticias con registros de visitas. Una extiende su horario después de cierto mes y la otra lo mantiene. Comparar solo las visitas de la primera antes y después puede mezclar el efecto del horario con el calendario escolar. Un enfoque de diferencias en diferencias busca estimar la variación adicional de la sede intervenida respecto de una referencia observada en momentos comparables.</p>
+<p>Supón que la biblioteca intervenida aumenta de cien a ciento veinte visitas por día, y la otra pasa de ochenta a ochenta y cinco. El primer cambio es veinte y el segundo cinco. Restar esas variaciones da una estimación de quince visitas. Ese contraste elimina diferencias fijas entre sedes y cambios comunes capturados por el grupo de comparación. La interpretación causal necesita condiciones adicionales. Por ejemplo, si la sede intervenida abrió también un laboratorio nuevo, ambos cambios podrían influir al mismo tiempo. La cifra calculada sigue siendo un contraste y su explicación depende del diseño.</p>
+<h2>Supuesto de tendencias paralelas</h2>
+<p>La condición central es que en ausencia de la intervención los grupos habrían tenido tendencias comparables en el resultado, para la población y periodos del análisis. La trayectoria contrafactual de la sede intervenida no puede observarse directamente. Examinar periodos previos ayuda a averiguar si ambos grupos ya recorrían tendencias distintas. Una gráfica con varias fechas anteriores permite ver si una brecha crecía. Que las tendencias previas parezcan similares aporta evidencia útil, aunque todavía pueden ocurrir cambios posteriores que afecten solo a una sede. El informe debe explicar qué hechos hacen razonable la comparación.</p>
+<p>También importa cómo se determina la inclusión en el grupo tratado. Si la extensión del horario se asignó justamente porque la demanda empezaba a crecer, el efecto estimado podría recoger parte de ese crecimiento. Si la intervención desplaza personas de la sede de comparación a la intervenida, el grupo de referencia recibe un efecto indirecto. Interpreta el resultado de acuerdo con el alcance real del cambio. En proyectos académicos, escribir una línea temporal con decisiones, fechas de anuncio y eventos externos ayuda a identificar cuándo podría empezar a manifestarse una respuesta anticipada.</p>
+<h2>Datos, incertidumbre y comprobaciones</h2>
+<p>Un modelo de regresión en el caso sencillo puede incluir un indicador del grupo tratado, un indicador del periodo posterior y el producto de ambos. El coeficiente del producto reproduce la diferencia de cambios con los supuestos del modelo básico de dos grupos y dos periodos. En datos con mediciones repetidas, las observaciones de una misma unidad pueden estar relacionadas. La estimación de incertidumbre debe tomar en cuenta la estructura del diseño. Reportar tamaños de muestra, fechas y unidad de observación permite reconocer si la evidencia disponible sostiene conclusiones detalladas o apenas orienta la discusión.</p>
+<p>Como comprobación, analiza resultados que no esperarías afectar mediante el nuevo horario. Por ejemplo, las visitas exclusivamente matutinas podrían servir como contraste complementario, dependiendo del uso real. También puedes variar la ventana temporal y observar si la estimación depende de una semana con eventos excepcionales. Decide de antemano qué comparaciones son principales y registra las adicionales. Un resultado que cambia al retirar un solo periodo merece una explicación. Reporta la dirección y magnitud del efecto, junto a la incertidumbre, en unidades que las personas responsables puedan relacionar con el servicio observado.</p>
+<p>Para practicar, genera datos semanales de dos bibliotecas ficticias durante doce semanas. Añade un aumento común en las semanas de exámenes y un cambio adicional después de ampliar el horario. Calcula el contraste manual y dibuja las trayectorias. Construye luego una versión donde la sede tratada ya crecía con mayor rapidez desde antes. Discute qué dato adicional usarías para buscar un grupo de comparación más adecuado. La entrega debe incluir una tabla reproducible, una descripción del supuesto y una explicación de por qué una estimación idéntica podría merecer interpretaciones diferentes en dos contextos.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="empleo.html">Economía laboral y medición del empleo</a></li>
+<li><a href="publica.html">Economía pública, impuestos y presupuesto</a></li>
+<li><a href="../computacion/mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="../ingenieria/calidad.html">Control estadístico de la calidad</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

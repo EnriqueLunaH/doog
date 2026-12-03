@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas de recomendación y filtrado colaborativo</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Sistemas de recomendación y filtrado colaborativo</h1>
+<article>
+<p>Un sistema de recomendación ordena opciones de acuerdo con evidencias sobre la persona usuaria, los elementos y las interacciones previas. En un catálogo académico podría sugerir artículos relacionados con una página ya leída. Una colección pequeña puede trabajar con temas declarados por la persona o con perfiles de lectura ficticios. Antes de elegir un modelo, conviene fijar la finalidad de la recomendación. Descubrir enfoques distintos y recuperar materiales muy cercanos a una lectura son objetivos razonables, y una misma lista de sugerencias puede beneficiar a uno más que al otro.</p>
+<p>El filtrado basado en contenido representa cada artículo con atributos como temas, palabras distintivas o tipo de material. Si la persona marcó lecturas sobre cartografía, el sistema busca elementos con representaciones semejantes. También puede ofrecer una explicación visible, como el tema compartido. Una debilidad aparece cuando las descripciones usan vocabulario inconsistente. Otra surge si el modelo recomienda lecturas demasiado parecidas y reduce la variedad. Para una prueba simple se puede registrar qué atributos se repiten en la lista y comprobar cuántas categorías diferentes están disponibles para la persona usuaria.</p>
+<h2>Señales de otras lecturas</h2>
+<p>El filtrado colaborativo usa patrones de interacción entre personas y elementos. Si varias personas que leyeron un texto también consultaron otro, esa coincidencia puede sugerir un enlace. El método puede buscar similitudes entre personas o entre elementos. Una matriz de interacciones suele estar vacía en casi todas sus celdas. Una celda vacía indica que no se observó una acción, con frecuencia porque la persona jamás vio el material. Interpretarla como rechazo confunde exposición y preferencia. Los clics y préstamos pueden además tener significados distintos según la interfaz y el momento.</p>
+<p>El arranque en frío aparece cuando faltan interacciones para una persona o para un artículo nuevo. Para una lectura recién añadida podría usarse su contenido. Para una persona que llega por primera vez, una lista de temas elegibles permite orientar parte de la selección. Un punto de referencia útil es ordenar por popularidad global y medir cuánto aporta una recomendación personalizada. Examina también cómo quedan los materiales de baja circulación. Si las lecturas populares siempre reciben la primera exposición, el registro futuro puede confirmar su popularidad aunque existan otras opciones interesantes.</p>
+<h2>Evaluación de una lista</h2>
+<p>Para evaluar fuera de línea, separa interacciones anteriores de las que ocurrieron después. Recuperar elementos leídos más tarde proporciona una señal de calidad, con la limitación de que las personas solo pudieron elegir entre materiales cuya existencia conocían. Entre las métricas disponibles, la precisión en los primeros puestos cuenta los elementos de interés logrados dentro de la lista. La cobertura describe qué parte de la colección se recomienda en conjunto. Una evaluación puede reportar ambos indicadores y revisar listas concretas para saber qué ocurre cuando se gana precisión y se reduce variedad.</p>
+<p>Registra solo la información necesaria para el ejercicio. Para un catálogo de prueba se pueden construir personas simuladas con identificadores sin nombre y combinar preferencias ficticias. Si se diseña una interfaz real, permite que la persona entienda qué acciones influyen en las sugerencias y qué opciones tiene para cambiar sus elecciones. Un clic accidental o una consulta hecha para otra persona puede desviar una lista. Las explicaciones que se refieren a atributos compartidos o temas elegidos facilitan evaluar por qué han aparecido determinados textos cerca del principio de los resultados.</p>
+<p>En un laboratorio, construye una matriz de ocho personas ficticias y doce lecturas. Separa un evento reciente de cada fila, arma una lista por popularidad y otra por coincidencia entre elementos. Compara las cinco primeras opciones para una persona usuaria frecuente y para una que solo tiene una lectura. Añade un artículo nuevo con atributos bien descritos. Explica qué sistema puede incluirlo de inmediato y qué información necesita el otro. La comparación debe detallar cuándo se produce un acierto y si la lista conserva diversidad temática suficiente para la intención de lectura elegida.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="reglas.html">Reglas de asociación y análisis de canastas</a></li>
+<li><a href="../humanidades/etica.html">Ética aplicada y deliberación pública</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

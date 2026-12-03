@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topografía, geodesia y cartografía de obra</title>
+<meta name="faculty" content="Facultad de Ingeniería">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ingeniería</p>
+<h1>Topografía, geodesia y cartografía de obra</h1>
+<article>
+<p>La topografía describe posiciones y elevaciones de puntos para representar un terreno. La geodesia estudia marcos de referencia y aspectos de forma y medición de la Tierra que permiten relacionar levantamientos en lugares o fechas distintos. En una obra pequeña puede establecerse un sistema local con origen y orientación propios. Si el plano debe integrarse a cartografía regional, conviene definir también el sistema de referencia, la proyección y las unidades. Un conjunto de coordenadas sin esos datos puede verse coherente al cargarlo en un programa y aparecer lejos del sitio real al combinarlo con otra capa.</p>
+<p>Un levantamiento comienza con la elección de puntos de control. Su ubicación debe permitir observaciones desde varios lugares y conservarse durante el trabajo. La repetición aporta comprobaciones. En una poligonal cerrada, después de medir ángulos y distancias resulta posible calcular un cierre y analizar la diferencia que queda. Un cierre pequeño es evidencia de coherencia interna y no demuestra por sí solo la exactitud de todos los puntos. Dos errores de sentido contrario pueden compensarse. Conviene documentar el instrumento, las condiciones de observación, el método de ajuste y puntos independientes disponibles para comprobar el resultado.</p>
+<h2>De las mediciones al modelo del terreno</h2>
+<p>El relieve se representa mediante cotas, curvas de nivel o superficies interpoladas. Una curva une puntos de igual elevación y facilita seguir pendientes generales. Su forma entre puntos medidos depende del método de interpolación y del detalle del levantamiento. Un borde de banqueta, un muro o el fondo de una zanja necesita puntos suficientes para conservar su cambio brusco. Una superficie suave sobre pocos datos puede disimular esas discontinuidades. Para un proyecto de drenaje, marca líneas de quiebre y compara un perfil con las observaciones directas antes de asumir por dónde pasará el agua.</p>
+<p>Las tecnologías de posicionamiento satelital dan coordenadas en un marco de referencia y enfrentan obstáculos como señal bloqueada o reflejada por edificios. Una estación total puede ser útil cuando hay visibilidad entre puntos y se conocen observaciones de control. La nivelación permite estudiar diferencias de altura mediante lecturas sucesivas con criterios de cierre. El equipo se elige según precisión, acceso y propósito. Es importante distinguir altura respecto de un elipsoide de referencia de elevaciones referidas a una superficie de uso local. La diferencia afecta la comparación con proyectos que esperan un tipo de altura particular.</p>
+<h2>Calidad, unidades y trazabilidad</h2>
+<p>En un archivo de intercambio se pueden guardar identificador, coordenadas, fecha, código de punto y calidad estimada. El código ayuda a recordar si la toma corresponde al borde superior de un muro o a su base. Después de entregar el plano, otra persona debe poder reconstruir qué observaciones formaron una línea o una superficie. Si se transformaron coordenadas, deja el procedimiento y el marco de origen junto con la versión final. Una cuadrícula en metros y coordenadas geográficas en grados pueden expresarse como parejas de números, pero cada una necesita un tratamiento distinto para calcular distancias.</p>
+<p>En una práctica, mide puntos ficticios de un patio con un desnivel y un cambio de pendiente. Construye un croquis de control y registra dos lecturas independientes de un punto. Traza una sección longitudinal y estima qué ruta seguiría el escurrimiento. Después suprime los puntos cercanos al cambio de pendiente y vuelve a dibujar la superficie. Compara cómo afecta esa omisión a un cruce que se proyecta construir. En el reporte identifica el origen de coordenadas, las unidades y los errores observados. Incluye un esquema que indique dónde tomar mediciones adicionales si el proyecto necesita más detalle.</p>
+<p>La elección del punto de observación debe considerar también seguridad y continuidad del trabajo. Una referencia que queda dentro de una excavación puede desaparecer al comenzar la obra. Si los puntos de control rodean el área intervenida y se documenta cómo acceder a ellos, el equipo puede reponer un punto perdido desde otros ya comprobados. Antes de iniciar, dibuja un croquis con distancias de referencia y elementos durables. Durante el cierre, verifica que las referencias corresponden a la misma campaña de medición.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="manufactura.html">Manufactura esbelta y flujo de producción</a></li>
+<li><a href="geotecnia.html">Geotecnia y caracterización de suelos</a></li>
+<li><a href="../arquitectura/representacion.html">Representación arquitectónica y lectura de planos</a></li>
+<li><a href="../arquitectura/movilidad.html">Movilidad peatonal y accesibilidad urbana</a></li>
+<li><a href="../humanidades/historia-urbana.html">Historia urbana de Puebla y cartografía histórica</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

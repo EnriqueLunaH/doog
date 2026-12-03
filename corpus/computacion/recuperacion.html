@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperación de información e índices invertidos</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Recuperación de información e índices invertidos</h1>
+<article>
+<p>Un sistema de recuperación de información encuentra documentos que contestan a una consulta escrita en lenguaje natural. Mientras una base relacional puede devolver las filas que cumplen una condición precisa, un buscador suele organizar textos con diversos grados de pertinencia. Un estudiante que escribe patrimonio Puebla podría esperar una guía de conservación y ejemplos históricos. La colección puede contener los mismos términos en una crónica, un estudio de movilidad y un ensayo literario. El orden de los documentos determina qué ideas ve primero la persona y cuánto esfuerzo necesita para continuar explorando.</p>
+<p>La construcción empieza por convertir el HTML en texto útil. Cabe extraer el título y el contenido principal, dejando fuera menús que se repiten en cada página. Luego los términos se reconocen con las mismas reglas en documentos y consultas. Normalizar mayúsculas y tildes puede ayudar a que mineria encuentre minería. Una eliminación indiscriminada de marcas puede mezclar palabras como año y ano. Para español, también importa decidir cómo tratar plurales y conjugaciones. Un buscador de aula puede conservar las formas completas para que sus resultados sean más fáciles de explicar.</p>
+<h2>Del HTML a las listas de apariciones</h2>
+<p>Un índice invertido asocia cada término a los documentos que lo contienen y puede guardar cuántas veces aparece en cada uno. Si cartografía ocurre en trece documentos, la búsqueda revisa esa lista en lugar de releer toda la colección. Una consulta con todos los términos combina listas mediante intersección. Una consulta que admite cualquiera construye una unión. Para plantear búsqueda de frases se necesitarían posiciones o una segunda comprobación en los textos. Esta diferencia muestra cómo cada capacidad requiere decidir qué información conservar antes de recibir una consulta de la persona usuaria.</p>
+<p>BM25 estima relevancia textual a partir de la frecuencia de un término en un documento, su rareza en la colección y la longitud del documento. Un término poco común puede diferenciar mejor un artículo que una palabra muy habitual. Repetir un término añade evidencia con beneficios que se reducen conforme aumenta su frecuencia. El ajuste por longitud evita favorecer sistemáticamente documentos extensos. Puedes comparar cómo cambia una lista de resultados si se retira una palabra frecuente o si una colección temática incorpora numerosos artículos sobre el mismo asunto de estudio.</p>
+<h2>Comparar señales</h2>
+<p>Un ranking de enlaces como PageRank utiliza las relaciones entre documentos. Una referencia entrante puede ayudar a destacar una lectura que otras páginas citan. En un buscador, esa señal se puede aplicar a los candidatos ya encontrados por el índice. Si suma una contribución por enlaces, un resultado con menor evidencia textual puede subir posiciones. Para interpretar el cambio hay que consultar a qué documentos enlaza el corpus y recordar que su grafo surge de una selección editorial. La regla de combinación y su escala deberían estar visibles para poder explicar el orden.</p>
+<p>Diseña una evaluación pequeña con consultas como drenaje urbano, cartografía histórica y regresión. Pide a dos personas que asignen grados de pertinencia a los primeros resultados sin revelar qué orden proviene de cada método. Comparen qué temas generan desacuerdo y si el título representa bien el contenido. Una búsqueda breve puede admitir dos interpretaciones razonables. Es importante dar contexto a los evaluadores o anotar que se está evaluando una intención ambigua. Conserva tanto las consultas como los juicios para hacer una comparación posterior con el mismo material de referencia.</p>
+<p>Como práctica, construye un índice invertido manual para cinco fragmentos. Elige una palabra común y otra que aparezca en solo dos documentos. Calcula sus frecuencias y plantea dos consultas que produzcan diferencias visibles entre unión e intersección. Añade un documento largo y verifica qué resultado esperas de un ranking que únicamente cuente repeticiones. Después dibuja enlaces entre los fragmentos y pregunta en qué situación darías peso al grafo. Un informe breve puede explicar con una lista de apariciones y dos rankings cómo se conectan la indexación y la recuperación.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="grafos.html">Grafos dirigidos, PageRank y HITS</a></li>
+<li><a href="mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="../humanidades/archivos.html">Investigación histórica y lectura de archivos</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

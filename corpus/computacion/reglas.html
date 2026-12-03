@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reglas de asociación y análisis de canastas</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Reglas de asociación y análisis de canastas</h1>
+<article>
+<p>Las reglas de asociación describen qué elementos coinciden dentro de una transacción. Una transacción puede ser un pedido, una sesión de lectura o una visita a un catálogo. Para una biblioteca ficticia, una regla como cartografía implica historia urbana representa que la segunda categoría aparece con cierta frecuencia cuando ya aparece la primera. La flecha expresa una condición usada en el cálculo. Por sí sola no establece una secuencia temporal ni una relación de causa. Conviene definir qué reúne una transacción porque mezclar toda una semana en una bolsa puede exagerar coincidencias.</p>
+<p>El soporte de una regla es la proporción de transacciones que contienen el antecedente y el consecuente juntos. La confianza divide ese conteo conjunto entre las transacciones que incluyen el antecedente. El lift divide la confianza entre la proporción general del consecuente. Considera cien transacciones. Veinte contienen cartografía, cuarenta contienen historia urbana y doce contienen las dos. El soporte conjunto vale doce por ciento, la confianza para cartografía hacia historia urbana vale sesenta por ciento y el lift es uno punto cinco. El cálculo inverso conserva el soporte y el lift, pero cambia la confianza.</p>
+<h2>Cómo se encuentran las combinaciones</h2>
+<p>Si cada artículo puede estar presente o ausente, un catálogo amplio admite muchísimos conjuntos de artículos. Apriori reduce la búsqueda con una propiedad del soporte. Al agregar un elemento a un conjunto, las transacciones que contienen la nueva combinación forman un subconjunto de las que contenían la anterior. Por eso, si una combinación ya queda por debajo del soporte mínimo, se pueden descartar sus extensiones. El procedimiento explora conjuntos pequeños y genera candidatos de mayor tamaño a partir de los frecuentes. Los candidatos supervivientes sirven luego para producir reglas orientadas.</p>
+<p>Los umbrales producen efectos que conviene observar. Un soporte mínimo alto conserva patrones basados en más transacciones y puede perder combinaciones de materiales especializados. Un soporte muy bajo entrega reglas respaldadas por pocos casos. Una confianza elevada puede surgir porque el consecuente es común en toda la base. Un lift grande también merece inspección cuando la combinación depende de uno o dos registros. Entregar los conteos absolutos junto con las razones permite evaluar qué tan frágil es cada hallazgo cuando se agrega o se elimina una sola transacción.</p>
+<h2>Lectura del contexto</h2>
+<p>Imagina que cartografía e historia urbana aparecen juntas porque un docente pide ambos materiales en la misma semana. Un patrón relevante durante el curso quizá desaparezca después. Para examinarlo, compara semanas con y sin esa actividad, y revisa el tamaño de cada periodo. También puede haber un patrón de catálogo: si los dos temas están en la misma pantalla, algunas coincidencias reflejan la presentación del sistema. La interpretación se fortalece al documentar el contexto y comprobar si la regla reaparece en grupos diferentes o después de cambiar la definición de sesión.</p>
+<p>Para practicar, crea treinta transacciones con cinco familias de recursos y escribe qué columnas representan identificadores y qué columnas representan presencia. Cuenta a mano una regla y su inversa. Añade deliberadamente un recurso a casi todas las transacciones, calcula la confianza de varias reglas que lo tengan como consecuente y compara el resultado con el lift. Después retira las transacciones de una semana ficticia con muchas consultas temáticas. Presenta dos reglas que sobrevivan al cambio y una que desaparezca. Incluye los numeradores y denominadores necesarios para rehacer los cálculos.</p>
+<p>Una decisión institucional puede surgir de una regla simple: colocar enlaces cruzados entre dos categorías que se consultan juntas con frecuencia. Para evaluar ese cambio, registra cuántas sesiones usan los nuevos enlaces y si se encuentra la información más rápido. Los usos futuros también se vuelven parte del conjunto de observaciones, así que una interfaz rediseñada puede reforzar la coocurrencia que motivó el rediseño. Mantén una copia de los datos anteriores y documenta la fecha de intervención. Esa separación ayuda a distinguir el hallazgo descriptivo de los efectos que tendrá utilizarlo.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="limpieza.html">Limpieza de datos y calidad de un conjunto tabular</a></li>
+<li><a href="mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="recomendadores.html">Sistemas de recomendación y filtrado colaborativo</a></li>
+<li><a href="../economia/microeconomia.html">Microeconomía y elasticidad de la demanda</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

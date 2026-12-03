@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bases de datos relacionales e índices SQL</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Bases de datos relacionales e índices SQL</h1>
+<article>
+<p>Una base de datos relacional guarda hechos como filas de tablas conectadas mediante claves. Una biblioteca podría tener tablas para ejemplares, personas usuarias y préstamos. El título pertenece al registro bibliográfico, mientras que la fecha de devolución corresponde a un préstamo concreto. Si todo se copia en una tabla plana, cambiar el título obliga a localizar cada repetición. Separar las entidades disminuye esos cambios repetidos y aclara qué existe antes de una operación. Un préstamo de un ejemplar inexistente puede rechazarse mediante una clave foránea que exige que la referencia tenga una fila asociada.</p>
+<p>Una clave primaria identifica una fila de forma única. Para los ejemplares, un inventario interno estable suele ser más apropiado que el título, porque la biblioteca puede poseer varias copias con el mismo nombre. Una clave foránea representa una relación entre tablas. Las restricciones de unicidad sirven para distinguir reglas diferentes, como prohibir dos registros que compartan la misma clave de catálogo en una tabla específica. Diseñar estas reglas obliga a entender el trabajo de quienes catalogan. Algunas copias provienen de colecciones con numeraciones distintas y podrían requerir una clave compuesta.</p>
+<h2>Consultas de lectura</h2>
+<p>SQL permite plantear qué filas y columnas interesa obtener. Una consulta de préstamos por facultad puede unir préstamos con personas, agrupar por facultad y contar las filas resultantes. Para contar estudiantes distintos se necesita otro cálculo, ya que una misma persona puede hacer muchos préstamos. Un caso instructivo aparece al combinar ejemplares con préstamos históricos. Una unión interna muestra los ejemplares con algún préstamo. Una unión externa desde ejemplares conserva también las copias sin préstamo, pero el conteo debe distinguir las referencias ausentes. Examina la tabla intermedia con unos cuantos registros antes de confiar en un total.</p>
+<p>Un índice SQL es una estructura auxiliar sobre una o varias columnas. Un árbol equilibrado de búsqueda permite ubicar claves y recorrer un rango sin inspeccionar todas las filas cuando la consulta y la distribución de valores lo favorecen. Para préstamos de un ejemplar ordenados por fecha, un índice compuesto que empiece por ejemplar y luego fecha resulta candidato natural. Un índice por fecha puede servir para consultas de un periodo completo. Consulta el plan de ejecución del motor antes y después del cambio, pues una exploración secuencial puede ser competitiva si se leerá gran parte de la tabla.</p>
+<h2>Escrituras concurrentes</h2>
+<p>Registrar un préstamo puede requerir varias operaciones, como agregar un registro y actualizar el estado de la copia. Una transacción reúne los cambios y permite revertirlos si alguna operación falla. Si dos mostradores intentan prestar la misma copia, leer el estado y actualizarlo después sin coordinar los cambios puede permitir decisiones contradictorias. Conviene expresar en el modelo qué estados son válidos y consultar qué garantías de aislamiento proporciona el motor. Una restricción respaldada por el motor protege la regla aun si futuras herramientas usan una secuencia distinta para escribir los datos.</p>
+<p>Los índices ocupan espacio y se actualizan con las escrituras. Una tabla de registros puede tener consultas frecuentes por fecha y consultas ocasionales por descripción. Agregar índices para todas las columnas acumula trabajo al insertar filas y puede aportar poco beneficio. Para un experimento, genera varios tamaños de tabla, mide una consulta que selecciona pocos registros y otra que recupera la mayoría, y observa el plan de ejecución. Repite cada medición bajo condiciones comparables. Documenta qué se midió y qué conclusiones cambian según el tamaño o la distribución de los valores.</p>
+<p>Un ejercicio de modelado consiste en dibujar las entidades de un catálogo de talleres con cupos y reinscripciones. Identifica las relaciones que son de uno a muchos y las que exigen una tabla intermedia. Después redacta una consulta para hallar cursos sin asistentes y otra para detectar estudiantes inscritos en dos horarios incompatibles. Para elegir un índice, escribe primero cuál de esas consultas se ejecutaría con más frecuencia y cuánto crece la colección. La respuesta debe mostrar cómo el diseño lógico y el rendimiento dependen de preguntas que surgen del trabajo cotidiano.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="recuperacion.html">Recuperación de información e índices invertidos</a></li>
+<li><a href="limpieza.html">Limpieza de datos y calidad de un conjunto tabular</a></li>
+<li><a href="../ingenieria/logistica.html">Logística de inventarios y distribución</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

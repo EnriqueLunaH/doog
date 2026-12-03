@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agrupamiento de datos con k-means y DBSCAN</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Agrupamiento de datos con k-means y DBSCAN</h1>
+<article>
+<p>Un agrupamiento organiza ejemplos sin que cada uno llegue con una etiqueta de referencia. Imagina que una coordinación estudia cómo se usan las salas de cómputo y registra por sesión su duración, el número de programas abiertos y la franja horaria. Los grupos pueden ayudar a distinguir uso breve, prácticas de laboratorio y trabajo prolongado. Sin embargo, esas denominaciones son hipótesis que aparecen después de ver los casos. Dos algoritmos pueden proponer divisiones distintas porque representan la cercanía de maneras diferentes. La interpretación requiere regresar a las variables y considerar qué quedó fuera del registro.</p>
+<p>K-means necesita que se elija previamente el número de grupos. Parte de centros iniciales, asigna cada observación al centro más cercano y recalcula los centros como promedios de sus observaciones. El proceso reduce la suma de distancias cuadradas a los centros hasta que las asignaciones se estabilizan o se alcanza el límite de iteraciones. La inicialización afecta el resultado, por lo que suelen compararse varias ejecuciones. Una forma útil de leer un centro es traducir sus coordenadas a unidades originales y contrastarlas con ejemplos cercanos y lejanos dentro del mismo grupo.</p>
+<h2>Distancias y regiones densas</h2>
+<p>La distancia euclidiana es sensible a la escala. Una columna medida en segundos puede dominar a otra con valores del uno al diez, incluso si la segunda es importante para la pregunta. Estandarizar ayuda a equilibrar unidades, aunque una columna muy ruidosa puede seguir ganando influencia. Una hora del día también merece tratamiento: las veintitrés horas y la medianoche son vecinas en el reloj, pero distan mucho como números ordinarios. Una representación circular mediante dos coordenadas preserva esa vecindad. Cada transformación expresa qué diferencias desea preservar quien estudia la actividad.</p>
+<p>DBSCAN busca regiones densas mediante un radio de vecindad y un número mínimo de puntos. Un punto central tiene vecinos suficientes en dicho radio. Varios puntos centrales próximos pueden conectar partes de un grupo, y ciertos puntos de borde pertenecen a un grupo sin satisfacer personalmente el umbral de densidad. Los que quedan fuera se marcan como ruido. Esta estrategia puede seguir formas curvas que k-means dividiría entre diferentes centros. En colecciones con densidades muy desiguales, un solo radio puede dejar un conjunto disperso fuera y a la vez fusionar otros grupos.</p>
+<p>Con datos sintéticos es posible construir un contraste claro. Dibuja dos medias lunas próximas y unas cuantas observaciones aisladas. Separa visualmente el color asignado por cada método. Después crea tres nubes compactas, una muy grande y dos más pequeñas. Cambia el radio de DBSCAN y observa en qué momento se unen nubes que parecían distintas. Para k-means revisa cuántos puntos cambian de grupo al variar las semillas. Conserva imágenes y parámetros de los ensayos para distinguir una decisión reproducible de un ajuste elegido por producir una gráfica atractiva.</p>
+<h2>Evaluación y lectura de resultados</h2>
+<p>La silueta compara la cercanía de una observación a su grupo con la distancia a un grupo alternativo. Su uso presupone que la distancia representa la noción de semejanza que importa. Para agrupamientos donde hay ruido, informa a qué conjunto de puntos se aplicó el cálculo y cuántas observaciones quedaron fuera. También conviene volver a estimar el agrupamiento con muestras distintas y revisar si sobreviven los patrones relevantes. Una solución que cambia mucho al retirar unos cuantos registros merece una lectura prudente, aun cuando su puntuación interna parezca favorable.</p>
+<p>Entrega como práctica tres elementos. Primero, escribe una razón para incluir cada variable que describa las sesiones de cómputo. Segundo, compara las asignaciones producidas en los datos originales y en los datos transformados. Tercero, examina un caso representativo y uno ambiguo por grupo. Si encuentras una sesión de pocos minutos con muchos programas abiertos, pregunta si es una actividad real, una prueba de inicio o un problema del registro. La explicación documentada de esa ambigüedad vale tanto para la decisión institucional como el mapa de colores que resume el modelo.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="arboles.html">Árboles de decisión y evaluación de clasificadores</a></li>
+<li><a href="mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="visualizacion.html">Visualización de datos para explorar patrones</a></li>
+<li><a href="limpieza.html">Limpieza de datos y calidad de un conjunto tabular</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

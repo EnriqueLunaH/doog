@@ -1,0 +1,13 @@
+# Python local
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archivos locales
+*.log
+Thumbs.db
+.DS_Store

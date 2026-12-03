@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafos dirigidos, PageRank y HITS</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Grafos dirigidos, PageRank y HITS</h1>
+<article>
+<p>Cada enlace HTML puede verse como una relación dirigida entre dos páginas. Si un artículo sobre minería enlaza a uno de clasificación, el enlace representa una salida del primer documento y una entrada del segundo. El enlace inverso requiere una referencia separada. Cuando un crawler sigue las referencias desde una página inicial, obtiene tanto texto para indexar como relaciones para construir un grafo. Dos colecciones pueden coincidir en el contenido de sus artículos y producir rankings distintos si el redactor modifica qué lecturas se presentan como relacionadas. El grafo ayuda a estudiar esas decisiones.</p>
+<p>Un grafo documental puede expresarse mediante listas de adyacencia. Para cada página se guarda el conjunto de destinos, de modo que repetir el mismo enlace en el menú y en el cuerpo no duplica el arco. También se puede construir la relación inversa para consultar quién enlaza a un documento. El grado de entrada cuenta las referencias recibidas. El grado de salida cuenta los destinos. Dos documentos con igual grado de entrada pueden diferir porque reciben referencias de páginas que tienen distinta importancia o distribuyen su atención entre más destinos.</p>
+<h2>PageRank como distribución</h2>
+<p>PageRank modela una visita repetida al grafo. Con cierta probabilidad, la persona elige uniformemente un enlace de la página actual. En los demás pasos, salta a una página de toda la colección. Si no hay enlaces salientes, se puede repartir la probabilidad de la página entre todos los nodos. El cálculo comienza con masa total uno distribuida entre las páginas y actualiza las probabilidades por iteraciones. El salto permite llegar a regiones desconectadas y reduce el efecto de grupos que, de otro modo, retendrían toda la masa que reciben.</p>
+<p>Dibuja cuatro páginas. Haz que dos enlacen a una guía y que esa guía enlace a una lectura especializada. Marca también una página sin salidas. En la primera iteración, escribe cuánto aporta cada página a sus destinos y cuál es la distribución de la masa sobrante. En la siguiente, repite el cálculo con los nuevos valores. Comprueba que el total sigue siendo uno, considerando el redondeo. Ahora haz que la guía recomiende además otros dos documentos. Observa cómo se divide su contribución y compara esa idea con contar referencias entrantes sin ponderación.</p>
+<h2>Hubs y autoridades</h2>
+<p>HITS asigna dos calificaciones. Una página es un buen hub si apunta a buenas autoridades. Una autoridad recibe enlaces de buenos hubs. El cálculo alterna las dos actualizaciones y normaliza cada vector para mantener controlada su magnitud. Una guía que reúne materiales de lectura puede tener peso como hub. Una referencia citada por guías útiles puede destacar como autoridad. Al aplicarlo sobre todo un corpus de aula se obtiene un diagnóstico global. Aplicarlo sobre un subgrafo de páginas asociadas a una consulta respondería otra pregunta y podría cambiar qué páginas destacan.</p>
+<p>Es útil examinar el efecto de las páginas de navegación. Si se incluye un catálogo que enlaza a todos los artículos, su número de salidas es muy superior al de los textos. Si cada artículo lo enlaza de vuelta, el grafo refleja también un hábito de interfaz. Un experimento puede calcular el ranking con y sin ese nodo navegacional y revisar los cambios. Anota qué políticas adoptas para los enlaces dentro del corpus, externos y rotos. Una comparación reproducible requiere usar la misma regla de selección al construir ambos grafos.</p>
+<p>Para terminar, elige una consulta temática y compara sus tres primeros resultados por pertinencia textual y por enlaces. Busca una página que cambie de posición y enumera sus enlaces entrantes. Pregunta si ese movimiento beneficia la lectura esperada para la consulta. Después modifica un enlace en una copia y recalcula la clasificación. Presenta el cambio de puntuación junto con las aristas que tocaste. La actividad muestra cómo la estructura global puede favorecer una página útil en general, mientras que una consulta concreta puede necesitar un artículo con vocabulario mucho más específico.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="visualizacion.html">Visualización de datos para explorar patrones</a></li>
+<li><a href="recuperacion.html">Recuperación de información e índices invertidos</a></li>
+<li><a href="mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="../arquitectura/paisaje.html">Paisaje urbano y conectividad ecológica</a></li>
+<li><a href="../ingenieria/logistica.html">Logística de inventarios y distribución</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

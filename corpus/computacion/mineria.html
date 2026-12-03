@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minería de datos y descubrimiento de patrones</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Minería de datos y descubrimiento de patrones</h1>
+<article>
+<p>La minería de datos estudia cómo identificar patrones útiles en colecciones que serían difíciles de revisar registro por registro. Una biblioteca universitaria puede tener miles de préstamos y querer saber qué materiales suelen consultarse juntos. Una pregunta de ese tipo cambia el trabajo desde el comienzo. Hay que decidir qué cuenta como consulta, cómo representar una sesión y qué decisión podría tomar la biblioteca a partir del resultado. Si las fichas electrónicas solo contienen préstamos realizados, el análisis describe ese canal. Las consultas en sala y las descargas podrían dar una imagen diferente del uso de los materiales.</p>
+<p>Antes de escoger un algoritmo conviene distinguir la tarea. La clasificación predice una etiqueta definida, como un tipo de consulta ya registrado. El agrupamiento propone conjuntos usando una medida de semejanza y puede sugerir categorías que aún no tienen nombre. Las reglas de asociación cuantifican la coocurrencia de elementos en una transacción. Una estimación de demanda futura exigiría además respetar el orden temporal de los datos. Esas técnicas pueden aplicarse al mismo archivo y responder preguntas distintas. La pregunta inicial, el dato disponible y el costo de equivocarse determinan cuál conviene explorar primero.</p>
+<h2>Preparar una comparación que tenga sentido</h2>
+<p>En un ejemplo de biblioteca, imagina una tabla con tipo de material, fecha, tema y unidad académica. Hay préstamos renovados y registros de capacitaciones cargados como si fueran préstamos. Si cada renovación se suma como una consulta nueva, una revista podría parecer más popular porque su plazo es corto. Se puede preparar una versión que agrupe renovaciones del mismo préstamo y compararla con la tabla original. Una revisión de casos concretos ayuda a decidir si la diferencia proviene de un problema de registro o de dos definiciones razonables de actividad.</p>
+<p>Al entrenar un modelo supervisado, los ejemplos usados para medir su calidad deben quedar separados de los ejemplos usados para ajustar decisiones. Si el objetivo es anticipar el siguiente semestre, una prueba con observaciones posteriores es más realista que mezclar los meses al azar. Los registros de una misma sesión también pueden parecerse demasiado entre sí. Dividir por sesión impide que el modelo vea durante el entrenamiento una versión casi idéntica de su examen. Las transformaciones que calculan frecuencias, promedios o escalas aprenden sus parámetros a partir del conjunto de entrenamiento.</p>
+<h2>Tomar nota de los errores</h2>
+<p>Un modelo que acierta mucho puede pasar por alto un grupo pequeño que importa para el proyecto. Supón que muy pocas solicitudes contienen errores de catalogación. Una predicción constante de que todos los registros están correctos obtendrá una precisión global elevada, aunque jamás detecte el problema. Es útil armar una matriz de confusión, leer ejemplos de fallos y decidir si cuesta más enviar una alerta innecesaria o dejar pasar una solicitud defectuosa. Para una tarea exploratoria, escribir una interpretación breve de cada grupo puede revelar etiquetas que encubren casos muy variados.</p>
+<p>Calcula un punto de referencia sencillo antes de probar técnicas más elaboradas. Para anticipar la cantidad semanal de préstamos, una opción consiste en usar la mediana de las semanas anteriores comparables. Anota qué ocurre al excluir periodos de vacaciones y por qué. Después compara los errores por tema y por periodo, no solamente el promedio de toda la biblioteca. Si un modelo complejo apenas mejora el resultado y sus casos difíciles son los mismos, el equipo puede dedicar su esfuerzo a documentar mejor los registros en lugar de ajustar más parámetros.</p>
+<p>Un ejercicio de aula consiste en crear una tabla ficticia de sesenta sesiones con cinco categorías de lectura. Añade renovaciones repetidas y un cambio de catálogo a mitad del periodo. Formula una tarea de asociación y otra de predicción, y registra qué columnas usas en cada una. Entrega dos ejemplos de interpretaciones plausibles y explica qué observación adicional serviría para diferenciarlas. El informe final debe permitir a otro equipo reconstruir las decisiones, volver a calcular los resultados y comprobar si las recomendaciones dependen de la definición adoptada para una sesión.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="agrupamiento.html">Agrupamiento de datos con k-means y DBSCAN</a></li>
+<li><a href="limpieza.html">Limpieza de datos y calidad de un conjunto tabular</a></li>
+<li><a href="reglas.html">Reglas de asociación y análisis de canastas</a></li>
+<li><a href="recuperacion.html">Recuperación de información e índices invertidos</a></li>
+<li><a href="../economia/econometria.html">Econometría y evaluación con diferencias en diferencias</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

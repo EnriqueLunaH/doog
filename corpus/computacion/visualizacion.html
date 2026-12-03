@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualización de datos para explorar patrones</title>
+<meta name="faculty" content="Facultad de Ciencias de la Computación">
+<link rel="icon" href="/frontend/doog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="/">Doog</a>
+<nav aria-label="Navegación principal"><a href="/">Buscar</a><a href="/grafo">Grafo</a><a href="../index.html">Corpus</a></nav>
+</div></header>
+<main class="reading">
+<div class="article">
+<p class="eyebrow">Facultad de Ciencias de la Computación</p>
+<h1>Visualización de datos para explorar patrones</h1>
+<article>
+<p>Una visualización ayuda a ver distribuciones, relaciones y excepciones que se pierden en un promedio. Imagina que se estudia el uso semanal de una sala de estudio. La ocupación media puede parecer estable aun cuando los martes haya filas y los viernes sobren lugares. Un gráfico por hora y día revelaría franjas concurridas. Antes de dibujarlo es útil escribir qué decisión se necesita tomar. Si se evalúa abrir una hora adicional, interesa mirar el final de la jornada. Si se busca distribuir reservaciones, también importa la variación entre zonas comparables.</p>
+<p>La representación depende del tipo de dato. Un histograma agrupa una variable numérica en intervalos y permite examinar su distribución. Cambiar el ancho de los intervalos puede ocultar o inventar aparentes concentraciones, por lo que comparar dos resoluciones ayuda a entender la robustez del patrón. Un diagrama de dispersión pone dos mediciones en relación y permite detectar curvaturas. Cuando muchos puntos ocupan el mismo lugar, el conteo visible se subestima. La transparencia, la agregación por celdas o pequeñas facetas por periodo pueden mostrar mejor las zonas densas de la colección.</p>
+<h2>Escalas, unidades y contexto</h2>
+<p>En un gráfico de barras, la longitud representa la magnitud. Recortar el eje en un punto muy próximo a los valores amplifica diferencias visuales y dificulta leer proporciones. En una serie de líneas puede ser útil enfocar un rango si se declaran unidades y límites. Para comparar comunidades con tamaños distintos, una tasa por población puede ser más informativa que un conteo total. Si los denominadores son pequeños, conserva también los conteos, de modo que se vea si pasar de un caso a dos produjo un gran salto en porcentaje.</p>
+<p>Una gráfica de categorías debe respetar su estructura. Para una variable de horarios el orden natural importa. Para una lista de talleres independientes, ordenar por frecuencia puede mostrar diferencias con poco esfuerzo. Si se usa color para distinguir categorías, el texto o un símbolo puede repetir parte de la información para quienes los perciben de otra manera. En una escala cuantitativa, un gradiente coherente ayuda a leer valores bajos y altos. Conserva la misma escala entre gráficos comparables para que una diferencia de color tenga el mismo significado en ambas vistas.</p>
+<h2>Preguntas que surgen del gráfico</h2>
+<p>Imagina que los tiempos de préstamo de equipo aparecen concentrados alrededor de treinta minutos. Quizá reflejan el hábito de las personas o un formulario que redondea al bloque de media hora. Observa la tabla de frecuencias de los tiempos exactos y pregunta cómo se capturaron. Representar la calidad del dato forma parte del análisis. Un mosaico de celdas vacías por semana puede revelar un periodo sin registros. Agregar una nota sobre un cambio de captura evita interpretar una discontinuidad administrativa como si fuera necesariamente un cambio en el comportamiento observado.</p>
+<p>En una exploración con agrupamiento, una proyección de muchas variables a dos dimensiones facilita mostrar grupos, aunque puede alterar distancias y tamaños. Dibuja también algunas variables originales contra las clases asignadas y examina si la historia se mantiene. Añade a cada figura lo necesario para reconstruirla: población, periodo, unidad y criterio de filtrado. Guarda un archivo con el código o las operaciones que produjeron la gráfica. Si un colega cambia el periodo, debería poder volver a calcularla y comprobar si la interpretación sigue siendo razonable para el nuevo conjunto.</p>
+<p>Como práctica, crea un conjunto de asistencias con cuatro semanas, diez horarios y dos sedes. Prepara una figura que muestre la edad de la información mediante la fecha del último registro y otra que compare la ocupación. Incluye un día ficticio de cierre y distingue su significado del de una celda desconocida. Pide a otra persona que identifique rápidamente la sede con mayor demanda en cierto horario. Si se confunde, busca si la dificultad proviene de la escala, de una etiqueta o de la pregunta original que intentaba responder la imagen.</p>
+</article>
+</div>
+<aside class="related" aria-label="Lecturas relacionadas">
+<h2>Lecturas relacionadas</h2>
+<ul>
+<li><a href="recomendadores.html">Sistemas de recomendación y filtrado colaborativo</a></li>
+<li><a href="agrupamiento.html">Agrupamiento de datos con k-means y DBSCAN</a></li>
+<li><a href="mineria.html">Minería de datos y descubrimiento de patrones</a></li>
+<li><a href="../economia/empleo.html">Economía laboral y medición del empleo</a></li>
+<li><a href="../arquitectura/representacion.html">Representación arquitectónica y lectura de planos</a></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>
