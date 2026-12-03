@@ -134,7 +134,7 @@ main.shell:has(> .search-hero) { width: 100%; }
 }
 .site-header nav a:hover { background-color: var(--accent); color: var(--accent-foreground); }
 body:has(.hero form):not(:has(.rankings)) nav a[href="/"],
-body:has(.node) nav a[href="/grafo"],
+body:has(.graph-heading) .site-header nav a[href="/grafo"],
 body:has(.reading) nav a[href="/corpus/index.html"],
 body:has(.reading) nav a[href="index.html"],
 body:has(.reading) nav a[href="../index.html"] {
@@ -453,6 +453,74 @@ mark { padding-inline: .1em; border-radius: .2em; background: #deebff; color: #1
 .node dd { margin: 0; overflow-wrap: anywhere; color: var(--muted-foreground); }
 .node > a { margin: 0 1.05rem 1rem; }
 
+.graph-toolbar nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.graph-toolbar a[aria-current="page"], .graph-toolbar a[aria-current="page"]:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.graph-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin-block: 1rem;
+  font-size: .875rem;
+}
+.graph-filter label { font-weight: 600; }
+.graph-filter :is(select, button) {
+  min-height: 2.25rem;
+  max-width: 100%;
+  padding: .3rem .65rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+}
+.graph-filter select { min-width: 0; }
+.graph-filter button { cursor: pointer; }
+.graph-filter button:hover { background: var(--accent); }
+.graph-caption { margin-block: 1rem; color: var(--muted-foreground); font-size: .875rem; }
+.graph-caption strong { color: var(--foreground); }
+.graph-map {
+  --graph-accent: light-dark(#174f95, #85b6ff);
+  --graph-line: light-dark(#526783, #b4c4d7);
+  min-width: 0;
+  overflow: auto;
+  padding: .35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.graph-map svg { display: block; width: 100%; height: auto; }
+.graph-map-overview svg { min-width: 53rem; }
+.graph-tiles rect { fill: var(--background); stroke: var(--border); }
+.graph-tiles text { fill: var(--foreground); font-size: 13px; font-weight: 600; }
+.graph-tiles a:is(:hover, :focus-visible) rect { fill: var(--accent); stroke: var(--graph-accent); }
+.graph-overview-nodes, .graph-edges { pointer-events: none; }
+.graph-overview-nodes circle { fill: light-dark(hsl(var(--hue) 62% 37%), hsl(var(--hue) 70% 68%)); }
+.graph-edges { fill: none; stroke: var(--graph-line); opacity: .42; }
+.graph-edges .cross { opacity: .42; }
+.graph-edges.dimmed { opacity: .15; }
+.graph-edges.active { stroke: var(--graph-accent); stroke-width: 2; opacity: 1; }
+.graph-arrow { fill: var(--graph-line); }
+.graph-arrow-active { fill: var(--graph-accent); }
+.graph-visual { max-width: 42rem; }
+.graph-visual:has(.graph-panel) {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1rem;
+  max-width: none;
+}
+.graph-node-target { fill: transparent; }
+.graph-node-dot { fill: var(--graph-accent); stroke: var(--card); stroke-width: 2; }
+.graph-article-nodes a:is(:hover, :focus-visible, [aria-current]) .graph-node-dot {
+  fill: var(--card);
+  stroke: var(--graph-accent);
+  stroke-width: 4;
+}
+.graph-panel h2 { margin: 1rem 1.05rem 0; font-size: 1.15rem; }
+
 .reading { width: min(49rem, calc(100% - 3rem)); margin-block: 2.5rem; }
 .article, .related { padding: clamp(1.2rem, 4.5vw, 2.7rem); }
 .article h1 { font-size: clamp(2.15rem, 5.5vw, 3.6rem); text-wrap: initial; }
@@ -578,6 +646,7 @@ mark { padding-inline: .1em; border-radius: .2em; background: #deebff; color: #1
 @media (max-width: 48rem) {
   .rankings { grid-template-columns: 1fr; }
   .hero { margin-top: 1.5rem; }
+  .graph-visual:has(.graph-panel) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 35rem) {
   html { scroll-padding-block-start: 5rem; }
@@ -590,6 +659,8 @@ mark { padding-inline: .1em; border-radius: .2em; background: #deebff; color: #1
   .search-box button { padding-inline: .85rem; }
   .filters { align-items: start; }
   .filters label:first-child { flex-basis: 100%; }
+  .graph-filter label { flex-basis: 100%; }
+  .graph-filter select { flex: 1; }
   .node summary { align-items: start; flex-direction: column; gap: .2rem; }
 }
 @media (prefers-reduced-motion: no-preference) {

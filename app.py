@@ -11,12 +11,21 @@ from pathlib import Path
 import sys
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
+from grafo import graph_svg, graph_url
 from motor import RANKINGS, SearchEngine, WORDS, crawl, fold, local_file, ordered, snippet, tokenize
 
 
 BASE = Path(__file__).resolve().parent
 CORPUS = BASE / "corpus"
 EXAMPLES = ("minería de datos", "agua urbana", "inflación", "patrimonio", "energía")
+FACULTIES = (
+    "Administración", "Arquitectura", "Artes", "Artes Plásticas y Audiovisuales",
+    "Ciencias Agrícolas y Pecuarias", "Ciencias Biológicas", "Ciencias de la Computación",
+    "Ciencias de la Comunicación", "Ciencias de la Electrónica", "Ciencias Físico Matemáticas",
+    "Ciencias Políticas y Sociales", "Ciencias Químicas", "Contaduría Pública", "Cultura Física",
+    "Derecho", "Economía", "Enfermería", "Estomatología", "Filosofía y Letras", "Ingeniería",
+    "Ingeniería Química", "Lenguas", "Medicina", "Medicina Veterinaria y Zootecnia", "Psicología",
+)
 
 
 def doc_link(key):
@@ -154,34 +163,81 @@ placeholder="Busca un tema, por ejemplo minería de datos" value="{escape(query)
 {"".join(cards)}</section>""")
 
 
-def graph_page(engine):
-    graph = engine.corpus.graph
-    items = []
-    for key in sorted(graph, key=lambda doc_id: (-engine.pagerank[doc_id], doc_id)):
-        doc = engine.corpus.documents[key]
-        outgoing = ", ".join(
-            f'<a href="{doc_link(target)}">{escape(engine.corpus.documents[target].title)}</a>'
-            for target in graph[key]
-        ) or "Sin enlaces"
-        incoming = ", ".join(
-            f'<a href="{doc_link(source)}">{escape(engine.corpus.documents[source].title)}</a>'
-            for source in engine.incoming[key]
-        ) or "Sin enlaces"
-        items.append(f"""<details class="node" name="lecturas-del-grafo">
-<summary><span>{escape(doc.title)}</span>
-<span class="node-meta">{len(engine.incoming[key])} entradas · {len(graph[key])} salidas</span></summary>
-<dl><dt>Facultad</dt><dd>{escape(doc.faculty)}</dd>
+def graph_details(engine, key):
+    doc = engine.corpus.documents[key]
+    outgoing = ", ".join(
+        f'<a href="{doc_link(target)}">{escape(engine.corpus.documents[target].title)}</a>'
+        for target in engine.corpus.graph[key]
+    ) or "Sin enlaces"
+    incoming = ", ".join(
+        f'<a href="{doc_link(source)}">{escape(engine.corpus.documents[source].title)}</a>'
+        for source in engine.incoming[key]
+    ) or "Sin enlaces"
+    return f"""<dl><dt>Facultad</dt><dd>{escape(doc.faculty)}</dd>
 <dt>PageRank</dt><dd>{engine.pagerank[key]:.6f}</dd>
 <dt>Hub HITS</dt><dd>{engine.hubs[key]:.6f}</dd>
 <dt>Autoridad HITS</dt><dd>{engine.authorities[key]:.6f}</dd>
 <dt>Entrantes</dt><dd>{incoming}</dd><dt>Salientes</dt><dd>{outgoing}</dd></dl>
-<a href="{doc_link(key)}">Leer artículo</a></details>""")
+<a href="{doc_link(key)}">Leer artículo</a>"""
+
+
+def graph_list(engine, faculty):
+    graph = engine.corpus.graph
+    keys = [key for key, doc in engine.corpus.documents.items() if not faculty or doc.faculty == faculty]
+    items = []
+    for key in sorted(keys, key=lambda doc_id: (-engine.pagerank[doc_id], doc_id)):
+        doc = engine.corpus.documents[key]
+        items.append(f"""<details class="node" name="lecturas-del-grafo">
+<summary><span>{escape(doc.title)}</span>
+<span class="node-meta">{len(engine.incoming[key])} entradas · {len(graph[key])} salidas</span></summary>
+{graph_details(engine, key)}</details>""")
+    return f'<p class="graph-caption">{len(keys)} artículos ordenados por PageRank</p>{"".join(items)}'
+
+
+def graph_page(engine, params):
+    graph = engine.corpus.graph
+    faculty = params.get("facultad", [""])[0]
+    if faculty not in engine.faculties:
+        faculty = ""
+    view = "lista" if params.get("vista", [""])[0] == "lista" else "visual"
+    article = params.get("articulo", [""])[0]
+    doc = engine.corpus.documents.get(article)
+    if not doc or doc.faculty != faculty:
+        article = ""
+    faculties = option("", "Todas las facultades", not faculty) + "".join(
+        option(name, name, faculty == name) for name in sorted(engine.faculties, key=fold)
+    )
+    views = []
+    for key, label in (("visual", "Vista visual"), ("lista", "Lista de artículos")):
+        selected = ' aria-current="page"' if view == key else ""
+        views.append(f'<a href="{escape(graph_url(faculty, view=key))}"{selected}>{label}</a>')
+
+    if view == "lista":
+        content = graph_list(engine, faculty)
+    else:
+        svg = graph_svg(engine, faculty, article)
+        if faculty:
+            details = (f'<section class="node graph-panel"><h2>{escape(doc.title)}</h2>'
+                       f'{graph_details(engine, article)}</section>') if article else ""
+            content = f"""<p class="graph-caption"><strong>{escape(faculty)}</strong> · {engine.faculties[faculty]} artículos.
+Las flechas muestran los enlaces dentro de la facultad. Elige un nodo para ver sus referencias y puntuaciones.</p>
+<div class="graph-visual" id="mapa-grafo"><div class="graph-map">{svg}</div>{details}</div>"""
+        else:
+            content = f"""<p class="graph-caption">Cada punto es un artículo. Su tamaño representa el PageRank.
+Elige una facultad en el mapa o en el selector para ver el sentido de sus enlaces.</p>
+<div class="graph-map graph-map-overview" tabindex="0" role="region" aria-label="Mapa general desplazable">{svg}</div>"""
+
     arcs = sum(map(len, graph.values()))
     return layout("Grafo", f"""<section class="graph-heading"><p class="eyebrow">Análisis de enlaces</p>
 <h1>Grafo documental</h1><p>{len(graph)} nodos · {arcs} enlaces dirigidos ·
 {len(engine.postings):,} términos en el índice</p></section>
-<div class="results-bar"><p>Artículos ordenados por PageRank</p><a href="/grafo.json">Ver grafo en JSON</a></div>
-{"".join(items)}""")
+<div class="results-bar graph-toolbar"><nav aria-label="Vistas del grafo">{"".join(views)}</nav>
+<a href="/grafo.json">Ver grafo en JSON</a></div>
+<form class="graph-filter" action="/grafo" method="get">
+<input type="hidden" name="vista" value="{view}">
+<label for="facultad-grafo">Facultad</label><select id="facultad-grafo" name="facultad">{faculties}</select>
+<button type="submit">Aplicar</button></form>
+{content}""")
 
 
 def graph_json(engine):
@@ -213,7 +269,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path in ("/", "/comparar"):
             self.respond(search_page(self.engine, parse_qs(url.query), url.path == "/comparar"))
         elif url.path == "/grafo":
-            self.respond(graph_page(self.engine))
+            self.respond(graph_page(self.engine, parse_qs(url.query)))
         elif url.path == "/grafo.json":
             self.respond(graph_json(self.engine), "application/json")
         elif url.path in (
@@ -248,15 +304,9 @@ class Handler(BaseHTTPRequestHandler):
 def verify(engine):
     corpus = engine.corpus
     errors = []
-    expected = Counter({
-        "Facultad de Arquitectura": 10,
-        "Facultad de Ciencias de la Computación": 10,
-        "Facultad de Economía": 10,
-        "Facultad de Filosofía y Letras": 10,
-        "Facultad de Ingeniería": 10,
-    })
+    expected = Counter({f"Facultad de {name}": 20 for name in FACULTIES})
     if engine.faculties != expected:
-        errors.append("Se esperan exactamente diez artículos en cada una de las cinco facultades.")
+        errors.append("Se esperan exactamente 500 artículos, 20 por cada una de las 25 facultades.")
     for name, count in sorted(engine.faculties.items(), key=lambda entry: fold(entry[0])):
         print(f"{name}: {count}")
     for key, doc in corpus.documents.items():
@@ -266,8 +316,10 @@ def verify(engine):
         errors.append(f"Enlace roto: {source} → {target}")
     for file in sorted(CORPUS.rglob("*.html")):
         key = file.relative_to(CORPUS).as_posix()
-        if key != "index.html" and key not in corpus.documents:
+        if file.name != "index.html" and key not in corpus.documents:
             errors.append(f"Documento sin indexar: {key}")
+        elif key not in corpus.visited:
+            errors.append(f"Página inaccesible desde el índice: {key}")
     counts = [doc.word_count for doc in corpus.documents.values()]
     if counts:
         print(f"Artículos: {len(counts)}. Palabras por artículo: {min(counts)}–{max(counts)}.")

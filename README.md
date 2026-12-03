@@ -1,14 +1,6 @@
 # Doog
 
-Mini buscador académico local en Python. Incluye 50 artículos originales, con diez textos de 600 a 800 palabras por facultad. Los temas se inspiran en áreas de estudio de la BUAP. La colección inicia en [corpus/index.html](corpus/index.html).
-
-| Facultad | Artículos | Ejemplos de temas |
-| --- | ---: | --- |
-| Ciencias de la Computación | 10 | Minería de datos, agrupamiento, búsqueda, grafos |
-| Arquitectura | 10 | Diseño bioclimático, agua urbana, patrimonio |
-| Ingeniería | 10 | Estructuras, hidráulica, logística, energía |
-| Economía | 10 | Inflación, empleo, econometría, comercio |
-| Filosofía y Letras | 10 | Argumentación, literatura, historia urbana, antropología |
+Mini buscador académico local en Python. El corpus contiene 500 artículos didácticos en HTML, con 20 textos de 600 a 800 palabras para cada una de las 25 facultades. Conserva las 50 lecturas originales e incorpora 450 textos elaborados para el buscador con casos y ejercicios inspirados en áreas de estudio de la BUAP. El [índice del corpus](corpus/index.html) enlaza a los 20 artículos de cada facultad.
 
 ## Uso local
 
@@ -18,7 +10,9 @@ En PowerShell, abre la carpeta del proyecto y ejecuta el programa con Python 3.1
 python app.py
 ```
 
-Abre [Doog](http://127.0.0.1:8000). Escribe una consulta como **minería de datos**. El selector **Facultad** limita las coincidencias. La casilla **Todos los términos** exige que aparezcan todas las palabras relevantes de la consulta. La búsqueda inicial acepta documentos con cualquiera de ellas. El botón **Comparar rankings** muestra las primeras diez posiciones de BM25, PageRank y el método mixto. La sección **Grafo** muestra enlaces, PageRank, hubs y autoridades en un acordeón por artículo, con una exportación en JSON.
+Abre [Doog](http://127.0.0.1:8000). Escribe una consulta como **minería de datos**. El selector **Facultad** limita las coincidencias. La casilla **Todos los términos** exige que aparezcan todas las palabras relevantes de la consulta. La búsqueda inicial acepta documentos con cualquiera de ellas. El botón **Comparar rankings** muestra las primeras diez posiciones de BM25, PageRank y el método mixto.
+
+En [Grafo](http://127.0.0.1:8000/grafo), la vista visual agrupa los 500 nodos por facultad. El tamaño de cada nodo representa el PageRank. Abre una facultad para ver las flechas entre sus artículos y elige un nodo para consultar sus enlaces, PageRank y HITS. La **Lista de artículos** mantiene el acordeón ordenado por PageRank. **Ver grafo en JSON** exporta los nodos y enlaces de todo el corpus.
 
 El servidor escucha en `127.0.0.1`. Para usar otro puerto, ejecuta `python app.py --puerto 8080`. Para detenerlo, presiona `Ctrl+C`.
 
@@ -30,7 +24,7 @@ python app.py --consulta "minería de datos" --orden pagerank
 python app.py --verificar
 ```
 
-La validación comprueba los 50 artículos, la distribución por facultad, el conteo de palabras de los párrafos y los enlaces internos. La colección entregada tiene entre 627 y 667 palabras por artículo, 228 enlaces dirigidos entre lecturas y 4,777 términos en el índice.
+La validación comprueba el reparto de los 500 artículos, el conteo de palabras de sus párrafos y la accesibilidad de los HTML desde el índice, además de los enlaces internos.
 
 ## Recorrido de una consulta
 
@@ -41,20 +35,9 @@ La validación comprueba los 50 artículos, la distribución por facultad, el co
 5. **Ranking.** BM25 pondera frecuencia, rareza y longitud. PageRank se calcula globalmente con amortiguación de 0.85 y distribuye la masa de nodos sin salidas. HITS calcula, sobre el corpus completo, dos puntuaciones normalizadas para cada página, una de hub y otra de autoridad.
 6. **Resultados.** Los candidatos recuperados se pueden ordenar por cualquiera de las señales disponibles. El método mixto pondera BM25 al 75 % y PageRank al 25 %. Cada señal se divide primero entre su máximo en ese conjunto de candidatos. La interfaz presenta un fragmento con las palabras halladas y un enlace al HTML.
 
-## Comparación observada
-
-La búsqueda **minería de datos**, con todas las facultades y coincidencia de cualquiera de los términos, devuelve 33 artículos.
-
-| Posición | BM25 | PageRank | Mixto |
-| ---: | --- | --- | --- |
-| 1 | Minería de datos y descubrimiento de patrones | Minería de datos y descubrimiento de patrones | Minería de datos y descubrimiento de patrones |
-| 2 | Recuperación de información e índices invertidos | Economía pública, impuestos y presupuesto | Recuperación de información e índices invertidos |
-| 3 | Grafos dirigidos, PageRank y HITS | Econometría y evaluación con diferencias en diferencias | Grafos dirigidos, PageRank y HITS |
-
-En esta consulta, los tres métodos coinciden en el primer artículo. Economía pública recibe suficientes referencias en el grafo para llegar al segundo lugar por PageRank. El método mixto mantiene en segundo lugar el artículo de recuperación de información, que obtiene una puntuación textual mayor.
-
 ## Referencias
 
+- [Directorio de unidades académicas de la BUAP](https://www.buap.mx/content/unidades-acad%C3%A9micas)
 - [Oferta educativa de la BUAP](https://www.buap.mx/oferta-educativa)
 - [Programa de Minería de Datos de la Facultad de Ciencias de la Computación](https://secreacademica.cs.buap.mx/Planes/ContenidosMum/LCCSEM18/ICCS%20257_MineriadeDatos_30012019.pdf)
 - [Robertson y Zaragoza, BM25](https://doi.org/10.1561/1500000019)
